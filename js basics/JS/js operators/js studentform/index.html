@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Mark sheet</title>
+  <style>
+    body {
+    background: #fff8f0;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    }
+    h2 {color: #c0392b;
+    }
+    label {
+    font-size: 15px;
+    }
+    input[type="text"], input[type="number"] {
+    width: 200px;
+    padding: 6px;
+    margin: 5px 0 12px 10px;
+    border: 2px solid #c0392b;
+    border-radius: 4px;
+    font-size: 15px;
+    }
+    input[type="button"] {
+    background: #c0392b;
+    color: white;
+    padding: 8px 20px;
+    border: none;
+    font-size: 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 5px;
+    }
+    #box {margin-top: 25px;
+    background: #fff;
+    border: 2px solid #c0392b;
+    border-radius: 8px;
+    padding: 15px 20px;
+    max-width: 420px;
+    display: none;
+    }
+    #box h3 {color: #c0392b;
+    margin-bottom: 10px;
+    }
+    #box p {
+    margin: 6px 0;
+    font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>My Marks </h2>
+  <label>Your Name :</label>
+  <input type="text" id="sname" placeholder="type your name"> <br>
+  <label>Maths Marks :</label>
+  <input type="number" id="maths" placeholder="out of 100"> <br>
+  <label>Science Marks :</label>
+  <input type="number" id="science" placeholder="out of 100"> <br>
+  <input type="button" value="Check My Marks" onclick="checkmarks()">
+
+  <div id="box"></div>
+
+  <script>
+
+    function checkmarks() {
+      var myname = document.getElementById("sname").value;
+      var mmarks = Number(document.getElementById("maths").value);
+      var scimarks = Number(document.getElementById("science").value);
+      if(myname == "" || mmarks == "" || scimarks == "") {
+        alert("Fill Reyyy!");
+      return;
+      }
+
+    //Arithmetic
+      var total = mmarks + scimarks;
+      var avg   = total / 2;
+
+    //Assignment
+      var withbonus = total;
+      withbonus += 5;
+
+    //Comparison
+      var mathsbetter = mmarks > scimarks;
+      var bothsame = mmarks == scimarks;
+
+    //Logical
+      var bothpassed = mmarks>35 && scimarks > 35;
+      var anytopper = mmarks>90 || scimarks > 90;
+
+    //Increment Decrement
+      var m2 = mmarks;
+      var s2 = scimarks;
+      m2++;
+      s2--;
+
+    //Ternary
+      var status = avg >= 35 ? "PASS " : "FAIL ";
+
+    //Grade
+      var mygrade;
+      if(avg >= 90) mygrade = "A Grade ";
+      else if(avg >= 75) mygrade = "B Grade ";
+      else if(avg >= 60) mygrade = "C Grade ";
+      else if(avg >= 35) mygrade = "D Grade ";
+      else mygrade = "Fail ";
+
+      var b = document.getElementById("box");
+      b.style.display = "block";
+
+    b.innerHTML = "<h3>Result for : " + myname + "</h3>"+
+   "<p> Total (maths + science) = <b>" + total + "</b></p>" +
+    "<p> Average = <b>" + avg + "</b></p>" + 
+    "<p> Total with Bonus (+= 5) = <b>" + withbonus + "</b></p>" + 
+    "<p> Is Maths > Science ? = <b>" + mathsbetter + "</b></p>" + 
+    "<p> Are both marks same ? = <b>" + bothsame + "</b></p>"+ 
+    "<p> Both subjects passed (&&) ? = <b>" + bothpassed + "</b></p>"+ 
+    "<p> Anyone scored 90+ (||) ? = <b>" + anytopper + "</b></p>"  + 
+    "<p> Maths after ++ = <b>" + m2 + "</b></p>"+ 
+    "<p> Science after -- = <b>" + s2 + "</b></p>" + 
+    "<p> Result (ternary) = <b>" + status + "</b></p>"+ 
+    "<p> Your Grade = <b>" + mygrade + "</b></p>";
+    }
+
+  </script>
+
+</body>
+</html>

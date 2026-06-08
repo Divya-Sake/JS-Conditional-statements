@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <h2>JS Variables , Datatypes and Operators</h2>
+   <p id="demo"></p>
+<script>
+    //Variables
+    let name = "Divya";
+    let age=22;
+
+    //Operators
+    let a=10;
+    let b = 5;
+
+    //Comparison Op
+    let greater =a>b;
+    let equal = a==b;
+
+    //Logical Op
+    let logicalAnd = (a>b)&&(a==10);
+    let logicalOr = (a<b)||(a==10);
+
+    // Assignment Op
+    let marks= 50;
+    marks+= 10;
+
+    //Ternary Op
+    let largest=(a>b)?a:b;
+
+    
+    document.getElementById("demo").innerHTML= 
+    "<h3>Variables</h3>"+
+    "name:"+ name+"<br>"+
+    "age:"+age + "<br>"+
+
+    "<h3>Datatypes</h3>" +
+    "Name datatype: "+ typeof name +"<br>"+
+    "Age datatype: "+ typeof age +"<br>"+
+
+    "<h3>Operators</h3>" +
+     "Addition: " +(a+b)+"<br>"+
+     "Subtraction: "+ (a-b) +"<br>"+
+     "Multiplication: "+ (a*b) +"<br>"+
+     "Division: "+ (a/b)+
+
+    "<h3>Comparison Operators</h3>" +
+    "a > b : " +greater+"<br>"+
+    "a == b : " +equal+"<br><br>"+
+
+    "<h3>Logical Operators</h3>" +
+    "(a>b)&&(a==10) : " +logicalAnd+ "<br>" +
+    "(a < b)||(a==10): " +logicalOr+ "<br><br>" +
+
+    "<h3>Assignment Operators</h3>" +
+    "Marks after += 10 : " +marks+
+    
+    "<h3>Ternary Operator</h3>"+
+    "(a>b)?a:b= "+largest;
+
+    
+
+      
+
+    </script>
+
+</body>
+</html>
+</script>
+</body>
+</html>
